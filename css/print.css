@@ -1,0 +1,19 @@
+/* ── print ──────────────────────────────────────────────────────────────────
+   The CV page prints as one exact A4 sheet. Other pages print as clean
+   black-on-white documents without navigation. Images are never inverted.  */
+@page{ size: A4; margin: 0; }
+@media print{
+  :root{ --paper: #fff !important; --ink: #000 !important; --muted: #555 !important; --line: #ccc !important; }
+  html, body{ background: #fff !important; color: #000 !important; }
+  .top, .sheet, .foot, .chap, .lb, .btns, .back, .p-next, .p-all, .skip, .zoom-ico, .cvpage__h{ display: none !important; }
+  .rv{ opacity: 1 !important; transform: none !important; }
+  .fig, .split, .stack, .table-wrap, .stat{ break-inside: avoid; }
+  a{ text-decoration: none; }
+  .wrap{ max-width: none; padding: 0 12mm; }
+
+  /* CV page: only the sheet */
+  body.is-cv .wrap{ padding: 0; }
+  body.is-cv .cvpage{ padding: 0; }
+  body.is-cv .cv-scroll{ padding: 0; background: none; overflow: visible; }
+  body.is-cv .cvs{ box-shadow: none; margin: 0; }
+}

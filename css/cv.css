@@ -1,0 +1,66 @@
+/* ── A4 CV sheet · same markup on screen, in print and in the PDF ─────────── */
+/* static weights so the PDF embeds real TrueType fonts (selectable, crisp) */
+@font-face{ font-family: "Montserrat Static"; src: url("../assets/fonts/Montserrat-300.woff") format("woff"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face{ font-family: "Montserrat Static"; src: url("../assets/fonts/Montserrat-400.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face{ font-family: "Montserrat Static"; src: url("../assets/fonts/Montserrat-500.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face{ font-family: "Montserrat Static"; src: url("../assets/fonts/Montserrat-600.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+.cvs{
+  --c-ink: #17191a; --c-muted: #5e6265; --c-line: #d8dad8; --c-panel: #eef0ee;
+  --c-id: #1f2627; --c-id-ink: #f3f4f2; --c-id-muted: #a9b2b1; --c-accent: #2c5a55; --c-mark: #c3c8cb;
+  width: 210mm; height: 297mm; margin: 0 auto; overflow: hidden;
+  display: grid; grid-template-columns: 70mm minmax(0, 1fr);
+  background: #fff; color: var(--c-ink);
+  font: 400 8.9pt/1.5 "Montserrat Static", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 40px rgba(0,0,0,.08);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.cvs *{ box-sizing: border-box; }
+.cvs h2, .cvs h3, .cvs p, .cvs ul, .cvs dl{ margin: 0; }
+.cvs ul{ list-style: none; padding: 0; }
+.cvs a{ color: inherit; text-decoration: none; }
+
+.cvs__l{ background: var(--c-panel); display: flex; flex-direction: column; }
+.cvs__id{ background: var(--c-id); color: var(--c-id-ink); padding: 15mm 9mm 9mm 10mm; }
+.cvs__name{ font-size: 25pt; font-weight: 300; line-height: .98; letter-spacing: -.035em; }
+.cvs__name b{ display: block; font-weight: 600; }
+.cvs__role{ margin-top: 4.2mm; display: flex; align-items: center; gap: 2.6mm; font-size: 7pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--c-id-muted); }
+.cvs__role::before{ content: ""; width: 2.6mm; height: 2.6mm; background: var(--c-mark); flex: none; }
+.cvs__photo{ margin-top: 7mm; width: 33mm; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(1); display: block; }
+.cvs__contact{ margin-top: 7mm; display: grid; gap: 1.6mm; font-size: 8pt; color: var(--c-id-ink); }
+.cvs__contact span{ display: block; font-size: 6.3pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c-id-muted); }
+
+.cvs__lb{ padding: 8mm 9mm 10mm 10mm; display: grid; gap: 7mm; align-content: start; }
+.cvs__lh{ display: flex; align-items: center; gap: 2.4mm; margin-bottom: 2.8mm !important; font-size: 7pt; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--c-ink); }
+.cvs__lh::before{ content: ""; width: 2.6mm; height: 2.6mm; background: var(--c-mark); flex: none; }
+.cvs__lb li{ padding: 1.15mm 0; border-top: .2mm solid var(--c-line); font-size: 8.3pt; }
+.cvs__lb li:last-child{ border-bottom: .2mm solid var(--c-line); }
+.cvs__lb li.lang{ display: flex; justify-content: space-between; gap: 2mm; }
+.cvs__lb li.lang em{ font-style: normal; color: var(--c-muted); }
+
+.cvs__r{ padding: 15mm 13mm 10mm 11mm; position: relative; }
+.cvs__r::before{ content: ""; position: absolute; left: calc(11mm + 17mm + 2.4mm); top: 15mm; bottom: 10mm; width: .2mm; background: var(--c-line); }
+.cvs__sec{ position: relative; margin-bottom: 6.2mm; }
+.cvs__sec:last-child{ margin-bottom: 0; }
+.cvs__h{ display: grid; grid-template-columns: 17mm 4.8mm minmax(0,1fr); align-items: center; margin-bottom: 2.6mm !important; }
+.cvs__h i{ grid-column: 2; width: 2.6mm; height: 2.6mm; background: var(--c-accent); justify-self: center; position: relative; z-index: 1; }
+.cvs__h span{ grid-column: 3; padding-left: 2.4mm; font-size: 12.5pt; font-weight: 500; letter-spacing: -.015em; color: var(--c-accent); }
+.cvs__body{ padding-left: calc(17mm + 4.8mm + 2.4mm); }
+.cvs__body p{ font-size: 8.9pt; line-height: 1.6; }
+.cvs__it{ display: grid; grid-template-columns: 17mm 4.8mm minmax(0,1fr); margin-bottom: 3.2mm; }
+.cvs__it:last-child{ margin-bottom: 0; }
+.cvs__yr{ font-size: 7.6pt; font-weight: 600; color: var(--c-ink); padding-top: .3mm; white-space: nowrap; }
+.cvs__dot{ width: 1.5mm; height: 1.5mm; background: var(--c-ink); justify-self: center; margin-top: 1.6mm; position: relative; z-index: 1; }
+.cvs__tx{ padding-left: 2.4mm; }
+.cvs__tx h3{ font-size: 9.2pt; font-weight: 600; line-height: 1.35; }
+.cvs__tx .sub{ display: block; color: var(--c-muted); font-size: 8.2pt; line-height: 1.45; }
+.cvs__tx ul{ margin-top: 1.4mm; }
+.cvs__tx li{ position: relative; padding-left: 3.2mm; font-size: 8.4pt; line-height: 1.5; margin-bottom: .6mm; }
+.cvs__tx li::before{ content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.1mm; height: 1.1mm; background: var(--c-mark); }
+.cvs__proj{ display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 3mm; padding: 1.7mm 0; border-top: .2mm solid var(--c-line); font-size: 8.4pt; }
+.cvs__proj small{ display: block; font-size: 7.8pt; color: var(--c-muted); }
+.cvs__proj:last-child{ border-bottom: .2mm solid var(--c-line); }
+.cvs__proj b{ font-weight: 600; }
+.cvs__proj span{ color: var(--c-muted); }
+.cvs__proj em{ font-style: normal; color: var(--c-muted); font-size: 7.8pt; white-space: nowrap; }
+.cvs__foot{ position: absolute; right: 13mm; bottom: 7mm; font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--c-muted); }
