@@ -103,8 +103,7 @@ window.PORTFOLIO = {
       ['Programme',  'Arrival and departure halls, passport control, customs and baggage inspection, bus and truck inspection, staff and security offices']
     ],
     credit: {
-      text: 'A collaborative graduation project, developed jointly by Ahmad Abu Abed and Sarry Dwairy.',
-      link: { label: 'Also presented by Sarry Dwairy', url: 'https://ssssarry.github.io/#/work/landscape-of-passage' }
+      text: 'A collaborative graduation project, developed jointly by Ahmad Abu Abed and Sarry Dwairy.'
     },
     summary: [
       'Conceived as a climate-responsive gateway in the Jordan Valley, the project organises the crossing along a single spine defined by the surrounding topography. A linear axis structures arrival, processing, waiting and release into a legible and dignified sequence.',
