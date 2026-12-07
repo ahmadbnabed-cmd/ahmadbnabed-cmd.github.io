@@ -126,8 +126,8 @@ window.IMAGE_META = {
 "h":720
 },
 "assets/images/projects/damia-border-crossing/site-plan.jpg":{
-"w":2400,
-"h":1522,
+"w":1869,
+"h":1130,
 "md":"assets/images/projects/damia-border-crossing/site-plan-1280.webp",
 "mdw":1280
 },
